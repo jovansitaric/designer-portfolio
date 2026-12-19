@@ -1,16 +1,320 @@
----
+﻿---
+import works from "../data/works.js";
+import "../styles/global.css";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="sr">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Graphic Designer Portfolio</title>
+        <script is:inline>
+            try {
+                document.documentElement.lang =
+                    localStorage.getItem("portfolio-language") === "en"
+                        ? "en"
+                        : "sr";
+            } catch {}
+        </script>
+    </head>
+    <body>
+        <div class="parallax-bg" aria-hidden="true"></div>
+        <div class="scroll-edge-blur" aria-hidden="true"></div>
+
+        <nav>
+            <a href="#top" data-i18n="portfolio">
+                Portfolio
+            </a>
+            <div class="nav-links">
+                <a href="#work" data-i18n="work">
+                    Work
+                </a>
+                <a href="#contact" data-i18n="contact">
+                    Contact
+                </a>
+                <div class="language-switcher" aria-label="Language">
+                    <button
+                        type="button"
+                        class="language-btn"
+                        data-language="en"
+                        aria-pressed="false"
+                    >
+                        EN
+                    </button>
+                    <button
+                        type="button"
+                        class="language-btn"
+                        data-language="sr"
+                        aria-pressed="false"
+                    >
+                        SR
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero" id="top">
+            <h1 data-reveal data-i18n="title">
+                Graphic Designer
+            </h1>
+            <p data-reveal data-i18n="tagline">
+                Crafting visual stories that captivate and inspire.
+            </p>
+        </section>
+
+        <section id="work">
+            <h2 data-reveal data-i18n="selectedWork">
+                Selected Work
+            </h2>
+            <p class="section-note" data-reveal data-i18n="selectedWorkNote">
+                Ovo je samo neki od mojih radova.
+            </p>
+            <p class="sensitive-note" data-reveal data-i18n="sensitiveNote">
+                Delovi na slikama koji sadrže osetljive informacije su zamućeni.
+            </p>
+            <!-- Filters temporarily disabled; uncomment this block to restore the work filters.
+            <div class="filters" id="filters">
+                <button
+                    class="filter-btn active"
+                    data-filter="all"
+                    data-i18n="all"
+                    data-reveal-group="filters"
+                    data-reveal
+                >
+                    All
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="Visit Card"
+                    data-i18n="visitCards"
+                    data-reveal-group="filters"
+                    data-reveal
+                >
+                    Visit Cards
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="Logo"
+                    data-i18n="logos"
+                    data-reveal-group="filters"
+                    data-reveal
+                >
+                    Logos
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="Poster"
+                    data-i18n="posters"
+                    data-reveal-group="filters"
+                    data-reveal
+                >
+                    Posters
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="Packaging"
+                    data-i18n="packaging"
+                    data-reveal-group="filters"
+                    data-reveal
+                >
+                    Packaging
+                </button>
+            </div>
+            -->
+
+            <div class="work-grid" id="work-grid">
+                {works.map((work) => (
+                    <div
+                        class="work-card"
+                        tabindex="0"
+                        role="button"
+                        aria-label={`View ${work.title}`}
+                        data-category={work.category}
+                        data-id={work.id}
+                        data-reveal-group="work-cards"
+                        data-reveal
+                    >
+                        <div class="card-inner">
+                            <img
+                                src={work.image}
+                                alt={work.title}
+                                loading="lazy"
+                            />
+                            <div class="card-info">
+                                <h3>{work.title}</h3>
+                                <p>
+                                    {work.category} — {work.year}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 data-reveal data-i18n="getInTouch">
+                Get in Touch
+            </h2>
+            <div class="contact-content">
+                <p data-reveal data-i18n="contactPrompt">
+                    Have a project in mind? Let's collaborate.
+                </p>
+                <div class="contact-links">
+                    <a
+                        href="mailto:jsitaric@gmail.com"
+                        data-reveal-group="contact-links"
+                        data-reveal
+                        data-i18n="email"
+                    >
+                        Email
+                    </a>
+                    <a
+                        href="https://www.linkedin.com/in/jovan-sitaric/"
+                        target="_blank"
+                        rel="noopener"
+                        data-reveal-group="contact-links"
+                        data-reveal
+                    >
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-reveal" id="footer-reveal">
+            <h3 data-i18n="footerTitle">
+                Let's create something extraordinary.
+            </h3>
+            <p>
+                <span data-i18n="copyrightPrefix">©</span>{" "}
+                <span id="current-year">{new Date().getFullYear()}</span>{" "}
+                <span data-i18n="footerSuffix">— Sva prava zadržana.</span>
+            </p>
+        </footer>
+
+        <div
+            class="modal"
+            id="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-hidden="true"
+            aria-labelledby="modal-title"
+        >
+            <div class="modal-content">
+                <button class="modal-close" aria-label="Close">
+                    &times;
+                </button>
+                <div class="modal-img-wrap">
+                    <button
+                        class="modal-close modal-close-mobile"
+                        aria-label="Close"
+                        type="button"
+                    >
+                        &times;
+                    </button>
+                    <div class="modal-flipper" id="modal-flipper">
+                        <div class="modal-face modal-face-front">
+                            <img id="modal-img" src="" alt="" />
+                        </div>
+                        <div class="modal-face modal-face-back">
+                            <img id="modal-back-img" src="" alt="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <h3 id="modal-title"></h3>
+                    <div class="meta" id="modal-meta"></div>
+                    <p id="modal-desc"></p>
+                    <button
+                        class="modal-flip"
+                        id="modal-flip"
+                        type="button"
+                        aria-pressed="false"
+                        hidden
+                    >
+                        View reverse
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script is:inline>
+            (() => {
+                const translations = {
+                    en: {
+                        portfolio: "Portfolio",
+                        work: "Work",
+                        contact: "Contact",
+                        title: "Graphic Designer",
+                        tagline:
+                            "Crafting visual stories that captivate and inspire.",
+                        selectedWork: "Selected Work",
+                        selectedWorkNote: "This is only a selection of my work.",
+                        sensitiveNote: "Parts of the images containing sensitive information are blurred.",
+                        all: "All",
+                        visitCards: "Visit Cards",
+                        logos: "Logos",
+                        posters: "Posters",
+                        packaging: "Packaging",
+                        getInTouch: "Get in Touch",
+                        contactPrompt:
+                            "Have a project in mind? Let's collaborate.",
+                        email: "Email",
+                        footerTitle: "Let's create something extraordinary.",
+                        footerSuffix: "— All rights reserved.",
+                        copyrightPrefix: "©",
+                    },
+                    sr: {
+                        portfolio: "Portfolio",
+                        work: "Radovi",
+                        contact: "Kontakt",
+                        title: "Grafički dizajner",
+                        tagline:
+                            "Kreiram vizuelne priče koje osvajaju i inspirišu.",
+                        selectedWork: "Izabrani radovi",
+                        selectedWorkNote: "Ovo je samo neki od mojih radova.",
+                        sensitiveNote: "Delovi na slikama koji sadrže osetljive informacije su zamućeni.",
+                        all: "Sve",
+                        visitCards: "Vizit karte",
+                        logos: "Logotipi",
+                        posters: "Posteri",
+                        packaging: "Ambalaža",
+                        getInTouch: "Kontakt",
+                        contactPrompt:
+                            "Imate projekat na umu? Hajde da sarađujemo.",
+                        email: "Imejl",
+                        footerTitle: "Hajde da napravimo nešto izvanredno.",
+                        footerSuffix: "— Sva prava zadržana.",
+                        copyrightPrefix: "©",
+                    },
+                };
+                let language = "sr";
+                try {
+                    language =
+                        localStorage.getItem("portfolio-language") === "en"
+                            ? "en"
+                            : "sr";
+                } catch {}
+                document.documentElement.lang = language === "sr" ? "sr" : "en";
+                document.querySelectorAll("[data-i18n]").forEach((element) => {
+                    const text = translations[language][element.dataset.i18n];
+                    if (text) element.textContent = text;
+                });
+                document
+                    .querySelectorAll("[data-language]")
+                    .forEach((button) => {
+                        const active = button.dataset.language === language;
+                        button.classList.toggle("active", active);
+                        button.setAttribute("aria-pressed", String(active));
+                    });
+            })();
+        </script>
+        <script>
+            import "../scripts/main.js";
+        </script>
+    </body>
 </html>
