@@ -4,6 +4,7 @@ const translations = {
   en: {
     portfolio: 'Portfolio', work: 'Work', contact: 'Contact', title: 'Graphic Designer',
     tagline: 'Crafting visual stories that captivate and inspire.', selectedWork: 'Selected Work', selectedWorkNote: 'This is only a selection of my work.', sensitiveNote: 'Parts of the images containing sensitive information are blurred.',
+    toolsTitle: 'Tools I use', toolsIntro: 'My core platforms and applications for design and research.',
     all: 'All', visitCards: 'Visit Cards', logos: 'Logos', posters: 'Posters', packaging: 'Packaging',
     getInTouch: 'Get in Touch', contactPrompt: "Have a project in mind? Let's collaborate.", email: 'Email',
     reverse: 'See the other side', front: 'See the front', close: 'Close',
@@ -12,6 +13,7 @@ const translations = {
   sr: {
     portfolio: 'Portfolio', work: 'Radovi', contact: 'Kontakt', title: 'Grafički dizajner',
     tagline: 'Kreiram vizuelne priče koje osvajaju i inspirišu.', selectedWork: 'Izabrani radovi', selectedWorkNote: 'Ovo je samo neki od mojih radova.', sensitiveNote: 'Delovi na slikama koji sadrže osetljive informacije su zamućeni.',
+    toolsTitle: 'Alati koje koristim', toolsIntro: 'Moje osnovne platforme i aplikacije za dizajn i istraživanje.',
     all: 'Sve', visitCards: 'Vizit karte', logos: 'Logotipi', posters: 'Posteri', packaging: 'Ambalaža',
     getInTouch: 'Kontakt', contactPrompt: 'Imate projekat na umu? Hajde da sarađujemo.', email: 'Imejl',
     reverse: 'Pogledaj drugu stranu', front: 'Pogledaj prednju stranu', close: 'Zatvori',
@@ -22,26 +24,6 @@ const translations = {
 const categoryTranslations = {
   en: { 'Visit Card': 'Visit Card', Logo: 'Logo', Poster: 'Poster', Packaging: 'Packaging' },
   sr: { 'Visit Card': 'Vizit karta', Logo: 'Logotip', Poster: 'Poster', Packaging: 'Ambalaža' },
-};
-
-const englishTitles = {
-  'brejk-black': 'BK Brejk — identity',
-  ajkula: 'Shark — mural concept',
-  panther: 'Wakanda Forever',
-  'brejk-instagram': 'Brejk — tournament post',
-  'brejk-pikado': 'Darts tournament',
-  'brejk-street': 'Brejk — outdoor advertisement',
-  'english-front': 'Online German — flyer',
-  'english-back': 'Online German — contact side',
-  leisure: 'Leisure Scroll',
-  lider: 'Lider fences',
-  mobi: 'Mobi Crane',
-  alas: 'Alas S fish shop',
-  'goodfellas-front': 'GoodFellas voucher',
-  'goodfellas-back': 'GoodFellas — contact side',
-  'kika-front': 'Kika voucher',
-  'kika-back': 'Kika voucher — back',
-  'stop-wrap': 'STOP WRAP thank-you card',
 };
 
 let currentLanguage = localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'sr';
@@ -61,8 +43,11 @@ const applyLanguage = language => {
   });
   cards.forEach(card => {
     const category = card.dataset.category;
-    const year = works.find(work => work.id === card.dataset.id)?.year;
+    const work = works.find(work => work.id === card.dataset.id);
+    const year = work?.year;
     const label = card.querySelector('.card-info p');
+    const title = card.querySelector('.card-info h3');
+    if (title && work) title.textContent = language === 'sr' ? (work.titleSr || work.title) : work.title;
     if (label && year) label.textContent = `${categoryTranslations[language][category] || category} — ${year}`;
   });
   document.querySelectorAll('.modal-close').forEach(button => {
@@ -72,11 +57,11 @@ const applyLanguage = language => {
     ? works.find(work => work.id === activeCard.dataset.id)
     : null;
   if (activeWork) {
-    modalTitle.textContent = language === 'sr' ? activeWork.title : englishTitles[activeWork.id] || activeWork.title;
+    modalTitle.textContent = language === 'sr' ? (activeWork.titleSr || activeWork.title) : activeWork.title;
     modalMeta.textContent = `${categoryTranslations[language][activeWork.category] || activeWork.category} — ${activeWork.year} — ${activeWork.client}`;
     modalDesc.textContent = language === 'sr'
       ? (activeWork.descriptionSr || activeWork.description)
-      : `A selected ${categoryTranslations.en[activeWork.category].toLowerCase()} project for ${activeWork.client}.`;
+      : activeWork.description;
   }
   if (flipButton && !flipButton.hidden) {
     flipButton.textContent = modalFlipper?.classList.contains('is-flipped')
@@ -306,11 +291,11 @@ const openModal = async card => {
   modalImg.alt = work.title;
   modalBackImg.src = work.backImage || work.image;
   modalBackImg.alt = work.backImage ? `${work.title} reverse side` : `${work.title} alternate view`;
-  modalTitle.textContent = currentLanguage === 'sr' ? work.title : englishTitles[work.id] || work.title;
+  modalTitle.textContent = currentLanguage === 'sr' ? (work.titleSr || work.title) : work.title;
   modalMeta.textContent = `${categoryTranslations[currentLanguage][work.category] || work.category} — ${work.year} — ${work.client}`;
   modalDesc.textContent = currentLanguage === 'sr'
     ? (work.descriptionSr || work.description)
-    : `A selected ${categoryTranslations.en[work.category].toLowerCase()} project for ${work.client}.`;
+    : work.description;
   modalFlipper.classList.remove('is-flipped');
   flipButton.hidden = true;
   flipButton.classList.remove('is-entered');
@@ -376,7 +361,47 @@ modal.addEventListener('click', event => {
   if (event.target === modal) closeModal();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeModal();
+  if (!modal.classList.contains('active')) return;
+
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeModal();
+    return;
+  }
+
+  if (event.key !== 'Tab') return;
+
+  const focusableElements = Array.from(modalContent.querySelectorAll(
+    'button:not([disabled]):not([hidden]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden');
+
+  if (focusableElements.length === 0) {
+    event.preventDefault();
+    modalContent.setAttribute('tabindex', '-1');
+    modalContent.focus();
+    return;
+  }
+
+  const firstFocusable = focusableElements[0];
+  const lastFocusable = focusableElements[focusableElements.length - 1];
+  const activeElement = document.activeElement;
+
+  if (event.shiftKey && (activeElement === firstFocusable || !modalContent.contains(activeElement))) {
+    event.preventDefault();
+    lastFocusable.focus();
+  } else if (!event.shiftKey && (activeElement === lastFocusable || !modalContent.contains(activeElement))) {
+    event.preventDefault();
+    firstFocusable.focus();
+  }
+});
+
+document.addEventListener('focusin', event => {
+  if (modal.classList.contains('active') && !modalContent.contains(event.target)) {
+    const visibleCloseButton = window.matchMedia('(max-width: 768px)').matches
+      ? document.querySelector('.modal-close-mobile')
+      : closeButton;
+    visibleCloseButton?.focus();
+  }
 });
 
 const parallaxScene = document.querySelector('.parallax-bg');

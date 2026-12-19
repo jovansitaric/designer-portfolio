@@ -21,38 +21,40 @@ const assetSrc = (asset) => (typeof asset === "string" ? asset : asset?.src);
 let works = [
     {
         id: "brejk-black",
-        title: "BK Brejk — identitet",
+        title: "BK Brejk - visual identity",
+        titleSr: "BK Brejk - vizuelni identitet",
         category: "Logo",
         year: "2024",
         client: "BK Brejk",
         description:
-            "Klasifikovan identitet bilijarske sale sa snažnim geometrijskim znakom.",
+            "Visual identity for a billiards club featuring a strong geometric symbol.",
         descriptionSr:
-            "Klasifikovan identitet bilijarske sale sa snažnim geometrijskim znakom.",
+            "Vizuelni Identitet bilijar kluba sa snažnim geometrijskim znakom.",
         image: brejkBlack,
         color: "#25170f",
     },
     {
         id: "ajkula",
-        title: "Ajkula — mural ideja",
+        title: "Shark - mural concept",
+        titleSr: "Ajkula - mural ideja",
         category: "Poster",
         year: "2024",
         client: "Lični projekat",
         description:
-            "Eksperimentalna grafit kompozicija inspirisana morskim predatorima.",
-        descriptionSr:
-            "Eksperimentalna grafit kompozicija inspirisana morskim predatorima.",
+            "Experimental graffiti composition inspired by marine predators.",
+        descriptionSr: "Grafit kompozicija inspirisana morskim predatorima.",
         image: ajkula,
         color: "#4b5969",
     },
     {
         id: "panther",
-        title: "Wakanda Forever",
+        title: "Wakanda Forever - poster",
+        titleSr: "Wakanda Forever - poster",
         category: "Poster",
         year: "2023",
         client: "Lični projekat",
         description:
-            "Ilustrovani fan poster zasnovan na geometrijskim i organskim oblicima.",
+            "Illustrated fan poster based on geometric and organic forms.",
         descriptionSr:
             "Ilustrovani fan poster zasnovan na geometrijskim i organskim oblicima.",
         image: panther,
@@ -60,12 +62,13 @@ let works = [
     },
     {
         id: "brejk-instagram",
-        title: "Brejk — turnirska objava",
+        title: "Brejk - tournament post",
+        titleSr: "Brejk - turnirska objava",
         category: "Poster",
         year: "2024",
         client: "BK Brejk",
         description:
-            "Instagram vizuel turnira sa jasnim hijerarhijski istaknutim informacijama.",
+            "Tournament Instagram visual with clearly emphasized information hierarchy.",
         descriptionSr:
             "Instagram vizuel turnira sa jasnim hijerarhijski istaknutim informacijama.",
         image: brejkInstagram,
@@ -73,12 +76,13 @@ let works = [
     },
     {
         id: "brejk-pikado",
-        title: "Pikado turnir",
+        title: "Darts tournament - post",
+        titleSr: "Pikado turnir - objava",
         category: "Poster",
         year: "2024",
         client: "BK Brejk",
         description:
-            "Promotivni poster za pikado turnir u energičnom vizuelnom stilu.",
+            "Promotional poster for a darts tournament in an energetic visual style.",
         descriptionSr:
             "Promotivni poster za pikado turnir u energičnom vizuelnom stilu.",
         image: brejkPikado,
@@ -86,11 +90,12 @@ let works = [
     },
     {
         id: "brejk-street",
-        title: "Brejk — ulična reklama",
+        title: "Brejk - outdoor advertisement",
+        titleSr: "Brejk - ulična reklama",
         category: "Poster",
         year: "2024",
         client: "BK Brejk",
-        description: "Širokoformatna reklamna kompozicija za sportski prostor.",
+        description: "Wide-format advertising composition for a sports venue.",
         descriptionSr:
             "Širokoformatna reklamna kompozicija za sportski prostor.",
         image: brejkStreet,
@@ -98,12 +103,13 @@ let works = [
     },
     {
         id: "english-front",
-        title: "Online nemački — flajer",
+        title: "Online German - flyer",
+        titleSr: "Online nemački - flajer",
         category: "Visit Card",
         year: "2024",
         client: "Obrazovna ponuda",
         description:
-            "Prednja strana informativnog flajera za online časove nemačkog jezika.",
+            "Front side of an informational flyer for online German lessons.",
         descriptionSr:
             "Prednja strana informativnog flajera za online časove nemačkog jezika.",
         image: englishFront,
@@ -112,12 +118,13 @@ let works = [
     },
     {
         id: "leisure",
-        title: "Leisure Scroll",
+        title: "Leisure Scroll - logo",
+        titleSr: "Leisure Scroll - logotip",
         category: "Logo",
         year: "2024",
         client: "Leisure Scroll",
         description:
-            "Moderni logo sa stilizovanim simbolom i tipografskim identitetom.",
+            "Modern logo with a stylized symbol and typographic identity.",
         descriptionSr:
             "Moderni logo sa stilizovanim simbolom i tipografskim identitetom.",
         image: leisure,
@@ -125,12 +132,13 @@ let works = [
     },
     {
         id: "lider",
-        title: "Lider Ogradе",
+        title: "Lider Fences - logo",
+        titleSr: "Lider Ograde - logotip",
         category: "Logo",
         year: "2024",
         client: "Lider Ograde",
         description:
-            "Logo identitet sa snažnim monogramom i industrijskim karakterom.",
+            "Logo identity with a strong monogram and industrial character.",
         descriptionSr:
             "Logo identitet sa snažnim monogramom i industrijskim karakterom.",
         image: lider,
@@ -138,12 +146,13 @@ let works = [
     },
     {
         id: "mobi",
-        title: "Mobi Kran",
+        title: "Mobi Crane - logo",
+        titleSr: "Mobi Kran - logotip",
         category: "Logo",
         year: "2024",
         client: "Mobi Kran",
         description:
-            "Masthead logo za usluge dizanja i transporta teških tereta.",
+            "Masthead logo for lifting and heavy-load transport services.",
         descriptionSr:
             "Masthead logo za usluge dizanja i transporta teških tereta.",
         image: mobi,
@@ -151,25 +160,27 @@ let works = [
     },
     {
         id: "alas",
-        title: "Ribarnica Alas S",
+        title: "Alas S Fish Shop - flyer",
+        titleSr: "Ribarnica Alas S - flajer",
         category: "Poster",
         year: "2024",
         client: "Ribarnica Alas S",
         description:
-            "Promotivni plakat sa jasnim ponudama i narudžbenim informacijama.",
+            "Promotional flyer with clear offers and ordering information.",
         descriptionSr:
-            "Promotivni plakat sa jasnim ponudama i narudžbenim informacijama.",
+            "Promotivni flajer sa jasnim ponudama i narudžbenim informacijama.",
         image: alas,
         color: "#3a1a11",
     },
     {
         id: "goodfellas-front",
-        title: "GoodFellas vaučer",
+        title: "GoodFellas - voucher",
+        titleSr: "GoodFellas - vaučer",
         category: "Packaging",
         year: "2024",
         client: "GoodFellas",
         description:
-            "Prednja strana vaučera sa preciznom ilustracijom i bold tipografijom.",
+            "Front side of a voucher featuring precise illustration and bold typography.",
         descriptionSr:
             "Prednja strana vaučera sa preciznom ilustracijom i bold tipografijom.",
         image: goodfellasFront,
@@ -178,12 +189,12 @@ let works = [
     },
     {
         id: "kika-front",
-        title: "Kika vaučer",
+        title: "Kika - voucher",
+        titleSr: "Kika - vaučer",
         category: "Packaging",
         year: "2024",
         client: "Kika",
-        description:
-            "Prednja strana humanitarnog vaučera sa kompaktnim layoutom.",
+        description: "Front side of a charity voucher with a compact layout.",
         descriptionSr:
             "Prednja strana humanitarnog vaučera sa kompaktnim layoutom.",
         image: kikaFront,
@@ -192,12 +203,13 @@ let works = [
     },
     {
         id: "stop-wrap",
-        title: "STOP WRAP zahvalnica",
+        title: "STOP WRAP - thank-you card",
+        titleSr: "STOP WRAP - zahvalnica",
         category: "Poster",
         year: "2025",
         client: "STOP WRAP",
         description:
-            "Zahvalnica za učešće i sportski turnir sa bogatim vizuelnim identitetom.",
+            "Thank-you card for participation in a sports tournament with a rich visual identity.",
         descriptionSr:
             "Zahvalnica za učešće i sportski turnir sa bogatim vizuelnim identitetom.",
         image: stopWrap,
